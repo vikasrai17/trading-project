@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.pt
+*.pkl
+mlruns/
+artifacts/mlflow/
+artifacts/reports/*.log
+data/raw/*
+!data/raw/sample_ohlcv.csv
+data/processed/*
+!data/processed/.gitkeep

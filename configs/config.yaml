@@ -1,0 +1,80 @@
+project:
+  name: trading-lstm-attention
+  seed: 42
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  model_dir: models/checkpoints
+  artifact_dir: artifacts
+
+data:
+  date_column: date
+  symbol_column: symbol
+  required_columns: [date, open, high, low, close, volume]
+  sequence_length: 30
+  train_split: 0.7
+  validation_split: 0.15
+  target_horizon: 1
+
+ingestion:
+  tickers: [AAPL, MSFT, NVDA]
+  start_date: "2018-01-01"
+  end_date: null
+  interval: 1d
+  auto_adjust: false
+  raw_filename_template: "{ticker}_ohlcv_raw.csv"
+  processed_filename: ohlcv_processed.csv
+
+features:
+  rolling_return_windows: [1, 5, 10, 20]
+  moving_average_windows: [5, 10, 20]
+  volatility_windows: [5, 10, 20]
+  lag_periods: [1, 2, 3, 5]
+  rsi_window: 14
+  macd_fast_span: 12
+  macd_slow_span: 26
+  macd_signal_span: 9
+
+model:
+  input_size: 40
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.2
+  bidirectional: false
+
+training:
+  batch_size: 64
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  device: auto
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+  num_workers: 0
+  pin_memory: true
+  classification_threshold: 0.5
+  checkpoint_filename: lstm_attention_best.pt
+
+backtest:
+  initial_cash: 100000
+  transaction_cost_bps: 5
+  probability_threshold: 0.55
+  train_window: 504
+  test_window: 63
+  step_size: 63
+  annualization_factor: 252
+  allow_short: false
+  results_filename: backtest_results.csv
+  metrics_filename: backtest_metrics.json
+  plot_filename: backtest_equity.html
+
+mlflow:
+  tracking_uri: artifacts/mlflow
+  experiment_name: lstm-attention-direction
+  run_name: lstm_attention_train
+  log_pytorch_model: true
+
+logging:
+  level: INFO
+  file: artifacts/reports/application.log

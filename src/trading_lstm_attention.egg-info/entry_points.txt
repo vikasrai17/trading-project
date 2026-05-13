@@ -1,0 +1,2 @@
+[console_scripts]
+trading-lstm = trading_lstm_attention.cli.app:app

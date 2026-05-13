@@ -1,0 +1,13 @@
+{
+  "total_return": 0.132224820531468,
+  "benchmark_total_return": 0.3373793103448286,
+  "excess_return": -0.2051544898133606,
+  "annualized_return": 0.12843105967959412,
+  "benchmark_annualized_return": 0.326912586884061,
+  "sharpe_ratio": 6.1019120281156765,
+  "benchmark_sharpe_ratio": 10.462107687681458,
+  "max_drawdown": -0.028305499071750173,
+  "benchmark_max_drawdown": -0.020822385706778745,
+  "trades": 6,
+  "win_rate": 0.6796116504854369
+}
